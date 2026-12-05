@@ -1,0 +1,39 @@
+name: 代码自动体检 (CI)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node.js 环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 检查核心网页文件完整性
+        run: |
+          for file in index.html style.css app.js data/daily.json; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+          echo "All core files exist."
+
+      - name: 检查 JavaScript 语法
+        run: |
+          node --check app.js
+          node --check scripts/update-daily.mjs
+          echo "JavaScript syntax OK."
+
+      - name: 校验 daily.json 格式
+        run: |
+          node -e "const d = JSON.parse(require('fs').readFileSync('data/daily.json','utf8')); if(!d.date || !d.quote) process.exit(1); console.log('daily.json OK:', d.date, 'run #' + d.runCount);"

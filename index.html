@@ -100,11 +100,25 @@
 
         <section class="card quote-card">
           <div class="card-header">
-            <h2>每日一句</h2>
+            <div>
+              <h2>每日一句 · 云端日报</h2>
+              <p class="card-meta" id="botMeta">内置精选 · 随时可换</p>
+            </div>
             <button class="text-btn" id="nextQuoteBtn" type="button">换一句 ↻</button>
           </div>
           <blockquote class="quote-text" id="quoteText"></blockquote>
           <p class="quote-author" id="quoteAuthor"></p>
+
+          <div class="bot-extra" id="botExtra" hidden>
+            <div class="year-progress-head">
+              <span id="yearProgressLabel">年度进度</span>
+              <strong id="yearProgressPct">0%</strong>
+            </div>
+            <div class="progress-track compact" aria-hidden="true">
+              <div class="progress-fill" id="yearProgressFill"></div>
+            </div>
+            <p class="daily-tip" id="dailyTip"></p>
+          </div>
         </section>
       </div>
 

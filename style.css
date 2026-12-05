@@ -477,7 +477,7 @@ body {
   gap: 10px;
 }
 
-/* Quote */
+/* Quote & Cloud Bot */
 .quote-text {
   font-size: 1rem;
   font-weight: 500;
@@ -489,6 +489,37 @@ body {
   font-size: 0.85rem;
   color: var(--text-muted);
   text-align: right;
+}
+
+.bot-extra {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.year-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.year-progress-head strong {
+  color: var(--accent);
+}
+
+.progress-track.compact {
+  margin-bottom: 10px;
+}
+
+.daily-tip {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  background: var(--surface-hover);
+  padding: 8px 12px;
+  border-radius: 10px;
 }
 
 /* Habits */

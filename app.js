@@ -293,15 +293,21 @@
   modeBtns.forEach((btn) => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
   renderTimer();
 
-  // ---------- Quotes ----------
+  // ---------- Quotes & Cloud Daily Bot ----------
   const quoteText = document.getElementById("quoteText");
   const quoteAuthor = document.getElementById("quoteAuthor");
   const nextQuoteBtn = document.getElementById("nextQuoteBtn");
+  const botMeta = document.getElementById("botMeta");
+  const botExtra = document.getElementById("botExtra");
+  const yearProgressLabel = document.getElementById("yearProgressLabel");
+  const yearProgressPct = document.getElementById("yearProgressPct");
+  const yearProgressFill = document.getElementById("yearProgressFill");
+  const dailyTip = document.getElementById("dailyTip");
 
   let quoteIndex = new Date().getDate() % QUOTES.length;
 
-  function renderQuote() {
-    const q = QUOTES[quoteIndex];
+  function renderQuote(customQuote) {
+    const q = customQuote || QUOTES[quoteIndex];
     quoteText.textContent = `“${q.text}”`;
     quoteAuthor.textContent = `—— ${q.author}`;
   }
@@ -312,6 +318,30 @@
   });
 
   renderQuote();
+
+  fetch("./data/daily.json", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data) return;
+      if (data.quote && data.quote.text) {
+        renderQuote(data.quote);
+      }
+      if (botMeta && data.updatedAt) {
+        botMeta.textContent = `🤖 Actions 第 ${data.runCount || 1} 次更新 · ${data.date}`;
+      }
+      if (botExtra && typeof data.yearProgress === "number") {
+        botExtra.hidden = false;
+        yearProgressLabel.textContent = `${data.year} 年进度（第 ${data.dayOfYear} / ${data.daysInYear} 天）`;
+        yearProgressPct.textContent = `${data.yearProgress}%`;
+        yearProgressFill.style.width = `${data.yearProgress}%`;
+        if (data.tip) {
+          dailyTip.textContent = `💡 今日微行动：${data.tip}`;
+        }
+      }
+    })
+    .catch(() => {
+      // Fallback gracefully when opened offline without a web server
+    });
 
   // ---------- Daily Habits ----------
   const habitForm = document.getElementById("habitForm");
