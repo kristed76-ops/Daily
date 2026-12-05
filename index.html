@@ -108,6 +108,27 @@
         </section>
       </div>
 
+      <!-- 每日习惯打卡 -->
+      <section class="card habits-card">
+        <div class="card-header">
+          <div>
+            <h2>每日习惯打卡</h2>
+            <p class="card-meta" id="habitStats">今日已打卡 0 / 0</p>
+          </div>
+          <form class="habit-form" id="habitForm">
+            <input
+              type="text"
+              id="habitInput"
+              placeholder="新增习惯，如：背 20 个单词..."
+              maxlength="24"
+              autocomplete="off"
+            />
+            <button class="secondary-btn" type="submit">+ 添加</button>
+          </form>
+        </div>
+        <div class="habit-grid" id="habitGrid"></div>
+      </section>
+
       <!-- 随手便签 -->
       <section class="card notes-card">
         <div class="card-header">

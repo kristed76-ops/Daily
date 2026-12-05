@@ -4,7 +4,15 @@
     todos: "daily_todos_v1",
     notes: "daily_notes_v1",
     pomodoros: "daily_pomodoros_v1",
+    habits: "daily_habits_v1",
   };
+
+  const DEFAULT_HABITS = [
+    { id: "h-1", icon: "💧", name: "喝够 8 杯水", lastDoneDate: "", streak: 0 },
+    { id: "h-2", icon: "🏃", name: "运动 20 分钟", lastDoneDate: "", streak: 0 },
+    { id: "h-3", icon: "📖", name: "阅读 15 分钟", lastDoneDate: "", streak: 0 },
+    { id: "h-4", icon: "🌙", name: "23:30 前休息", lastDoneDate: "", streak: 0 },
+  ];
 
   const DEFAULT_TODOS = [
     { id: "init-1", text: "上线我的第一个 GitHub Pages 网页", done: true },
@@ -304,6 +312,147 @@
   });
 
   renderQuote();
+
+  // ---------- Daily Habits ----------
+  const habitForm = document.getElementById("habitForm");
+  const habitInput = document.getElementById("habitInput");
+  const habitGrid = document.getElementById("habitGrid");
+  const habitStats = document.getElementById("habitStats");
+
+  function getDateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function loadHabits() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.habits);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore storage parse error
+    }
+    return DEFAULT_HABITS.map((h) => ({ ...h }));
+  }
+
+  let habits = loadHabits();
+
+  function saveHabits() {
+    localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(habits));
+  }
+
+  function renderHabits() {
+    const today = getDateKey(new Date());
+    const yesterday = getDateKey(new Date(Date.now() - 86400000));
+    const doneCount = habits.filter((h) => h.lastDoneDate === today).length;
+
+    if (habits.length > 0 && doneCount === habits.length) {
+      habitStats.textContent = `今日已打卡 ${doneCount} / ${habits.length} · 今日全勤 🎉`;
+    } else {
+      habitStats.textContent = `今日已打卡 ${doneCount} / ${habits.length}`;
+    }
+
+    habitGrid.innerHTML = "";
+    if (habits.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "todo-empty";
+      empty.textContent = "还没有设置习惯，在右上角添加一个吧";
+      habitGrid.appendChild(empty);
+      return;
+    }
+
+    habits.forEach((habit) => {
+      const isDone = habit.lastDoneDate === today;
+      const activeStreak =
+        habit.lastDoneDate === today || habit.lastDoneDate === yesterday
+          ? habit.streak || 0
+          : 0;
+
+      const tile = document.createElement("div");
+      tile.className = `habit-tile${isDone ? " done" : ""}`;
+      tile.setAttribute("role", "button");
+      tile.setAttribute("tabindex", "0");
+      tile.setAttribute("aria-pressed", String(isDone));
+
+      const icon = document.createElement("div");
+      icon.className = "habit-icon";
+      icon.textContent = isDone ? "✓" : habit.icon || "✨";
+
+      const info = document.createElement("div");
+      info.className = "habit-info";
+
+      const name = document.createElement("div");
+      name.className = "habit-name";
+      name.textContent = habit.name;
+
+      const streak = document.createElement("div");
+      streak.className = "habit-streak";
+      streak.textContent = isDone
+        ? `已打卡 · 连续 ${activeStreak} 天`
+        : activeStreak > 0
+          ? `未打卡 · 已连续 ${activeStreak} 天`
+          : "点击完成今日打卡";
+
+      info.append(name, streak);
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "habit-del";
+      del.setAttribute("aria-label", `删除习惯 ${habit.name}`);
+      del.textContent = "✕";
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        habits = habits.filter((h) => h.id !== habit.id);
+        saveHabits();
+        renderHabits();
+      });
+
+      const toggleHabit = () => {
+        const nowToday = getDateKey(new Date());
+        const nowYesterday = getDateKey(new Date(Date.now() - 86400000));
+        if (habit.lastDoneDate === nowToday) {
+          habit.lastDoneDate = habit.prevDoneDate || "";
+          habit.streak = Math.max(0, (habit.streak || 1) - 1);
+        } else {
+          habit.prevDoneDate = habit.lastDoneDate || "";
+          habit.streak = habit.lastDoneDate === nowYesterday ? (habit.streak || 0) + 1 : 1;
+          habit.lastDoneDate = nowToday;
+        }
+        saveHabits();
+        renderHabits();
+      };
+
+      tile.addEventListener("click", toggleHabit);
+      tile.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleHabit();
+        }
+      });
+
+      tile.append(icon, info, del);
+      habitGrid.appendChild(tile);
+    });
+  }
+
+  habitForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = habitInput.value.trim();
+    if (!text) return;
+    habits.push({
+      id: `h-${Date.now()}`,
+      icon: "✨",
+      name: text,
+      lastDoneDate: "",
+      streak: 0,
+    });
+    habitInput.value = "";
+    saveHabits();
+    renderHabits();
+  });
+
+  renderHabits();
 
   // ---------- Quick Notes ----------
   const notesArea = document.getElementById("notesArea");
