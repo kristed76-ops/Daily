@@ -172,6 +172,7 @@ body {
   gap: 20px;
 }
 
+.habits-card,
 .notes-card {
   grid-column: 1 / -1;
 }
@@ -490,6 +491,132 @@ body {
   text-align: right;
 }
 
+/* Habits */
+.habit-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.habit-form input {
+  width: 210px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.habit-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.habit-form .secondary-btn {
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+
+.habit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.habit-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 36px 14px 14px;
+  border-radius: 16px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.habit-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.habit-tile.done {
+  border-color: var(--success);
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.habit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--surface-hover);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.habit-tile.done .habit-icon {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.habit-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.habit-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-streak {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.habit-tile.done .habit-streak {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.habit-del {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.habit-tile:hover .habit-del,
+.habit-del:focus-visible {
+  opacity: 0.85;
+}
+
+.habit-del:hover {
+  opacity: 1;
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
 /* Notes */
 textarea#notesArea {
   width: 100%;
@@ -540,5 +667,14 @@ textarea#notesArea:focus {
 
   .container {
     padding: 24px 16px 36px;
+  }
+
+  .habit-form {
+    width: 100%;
+  }
+
+  .habit-form input {
+    flex: 1;
+    width: auto;
   }
 }
