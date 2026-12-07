@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-06",
-  "weekday": "星期日",
-  "updatedAt": "2026-12-06 08:33:33 (北京时间)",
+  "date": "2026-12-07",
+  "weekday": "星期一",
+  "updatedAt": "2026-12-07 08:33:24 (北京时间)",
   "year": 2026,
-  "dayOfYear": 340,
+  "dayOfYear": 341,
   "daysInYear": 365,
-  "yearProgress": 93.2,
-  "runCount": 2,
+  "yearProgress": 93.4,
+  "runCount": 3,
   "quote": {
-    "text": "种一棵树最好的时间是十年前，其次是现在。",
-    "author": "日常灵感"
+    "text": "把复杂的事情拆成今天能完成的一小步，就已经赢了一半。",
+    "author": "Daily 笔记"
   },
-  "tip": "挑一件最不想做的小事，先花 5 分钟开个头。"
+  "tip": "睡前花 3 分钟复盘今天最满意的一件小事。"
 }
