@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-11",
-  "weekday": "星期五",
-  "updatedAt": "2026-12-11 08:53:07 (北京时间)",
+  "date": "2026-12-12",
+  "weekday": "星期六",
+  "updatedAt": "2026-12-12 08:53:28 (北京时间)",
   "year": 2026,
-  "dayOfYear": 345,
+  "dayOfYear": 346,
   "daysInYear": 365,
-  "yearProgress": 94.5,
-  "runCount": 7,
+  "yearProgress": 94.8,
+  "runCount": 8,
   "quote": {
-    "text": "把复杂的事情拆成今天能完成的一小步，就已经赢了一半。",
-    "author": "Daily 笔记"
+    "text": "每一次 commit，都是你向前走过的一枚脚印。",
+    "author": "Git 哲学"
   },
-  "tip": "把脑子里反复打转的事情写进随手便签，立刻清内存。"
+  "tip": "挑一件最不想做的小事，先花 5 分钟开个头。"
 }
