@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-24",
-  "weekday": "星期四",
-  "updatedAt": "2026-12-24 08:24:03 (北京时间)",
+  "date": "2026-12-25",
+  "weekday": "星期五",
+  "updatedAt": "2026-12-25 08:25:07 (北京时间)",
   "year": 2026,
-  "dayOfYear": 358,
+  "dayOfYear": 359,
   "daysInYear": 365,
-  "yearProgress": 98.1,
-  "runCount": 20,
+  "yearProgress": 98.4,
+  "runCount": 21,
   "quote": {
-    "text": "每一次 commit，都是你向前走过的一枚脚印。",
-    "author": "Git 哲学"
+    "text": "专注当下这 25 分钟，其余的交给下一个番茄。",
+    "author": "时间管理"
   },
-  "tip": "挑一件最不想做的小事，先花 5 分钟开个头。"
+  "tip": "睡前花 3 分钟复盘今天最满意的一件小事。"
 }
