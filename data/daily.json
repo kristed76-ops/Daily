@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-25",
-  "weekday": "星期五",
-  "updatedAt": "2026-12-25 08:25:07 (北京时间)",
+  "date": "2026-12-26",
+  "weekday": "星期六",
+  "updatedAt": "2026-12-26 08:23:17 (北京时间)",
   "year": 2026,
-  "dayOfYear": 359,
+  "dayOfYear": 360,
   "daysInYear": 365,
-  "yearProgress": 98.4,
-  "runCount": 21,
+  "yearProgress": 98.6,
+  "runCount": 22,
   "quote": {
-    "text": "专注当下这 25 分钟，其余的交给下一个番茄。",
-    "author": "时间管理"
+    "text": "种一棵树最好的时间是十年前，其次是现在。",
+    "author": "日常灵感"
   },
-  "tip": "睡前花 3 分钟复盘今天最满意的一件小事。"
+  "tip": "把脑子里反复打转的事情写进随手便签，立刻清内存。"
 }
