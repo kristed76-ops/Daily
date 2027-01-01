@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-31",
-  "weekday": "星期四",
-  "updatedAt": "2026-12-31 08:24:14 (北京时间)",
-  "year": 2026,
-  "dayOfYear": 365,
+  "date": "2027-01-01",
+  "weekday": "星期五",
+  "updatedAt": "2027-01-01 08:24:15 (北京时间)",
+  "year": 2027,
+  "dayOfYear": 1,
   "daysInYear": 365,
-  "yearProgress": 100,
-  "runCount": 27,
+  "yearProgress": 0.3,
+  "runCount": 28,
   "quote": {
-    "text": "把复杂的事情拆成今天能完成的一小步，就已经赢了一半。",
-    "author": "Daily 笔记"
+    "text": "自动化不是偷懒，而是把精力留给更值得创造的事。",
+    "author": "开发者思维"
   },
-  "tip": "睡前花 3 分钟复盘今天最满意的一件小事。"
+  "tip": "整理桌面或浏览器标签页，顺手关掉不需要的窗口。"
 }
