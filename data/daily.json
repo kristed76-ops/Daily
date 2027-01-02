@@ -1,15 +1,15 @@
 {
-  "date": "2027-01-01",
-  "weekday": "星期五",
-  "updatedAt": "2027-01-01 08:24:15 (北京时间)",
+  "date": "2027-01-02",
+  "weekday": "星期六",
+  "updatedAt": "2027-01-02 08:22:19 (北京时间)",
   "year": 2027,
-  "dayOfYear": 1,
+  "dayOfYear": 2,
   "daysInYear": 365,
-  "yearProgress": 0.3,
-  "runCount": 28,
+  "yearProgress": 0.5,
+  "runCount": 29,
   "quote": {
-    "text": "自动化不是偷懒，而是把精力留给更值得创造的事。",
-    "author": "开发者思维"
+    "text": "小步快跑、持续迭代，时间会给你复利。",
+    "author": "长期主义"
   },
-  "tip": "整理桌面或浏览器标签页，顺手关掉不需要的窗口。"
+  "tip": "起身喝杯温水，伸展一下肩颈，让大脑重启 2 分钟。"
 }
